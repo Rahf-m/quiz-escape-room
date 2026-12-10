@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz-Escape-Room – Eingesperrt im Museum</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Timer oben rechts, nur während des Spiels sichtbar -->
+  <div id="timer" class="timer versteckt" role="timer" aria-label="Verbleibende Zeit">
+    <span aria-hidden="true">⏱️</span> <span id="timer-zeit">5:00</span>
+  </div>
+
+  <main id="spielfeld">
+
+    <!-- Startbildschirm -->
+    <section id="start" class="bildschirm">
+      <div class="symbol" aria-hidden="true">🏛️</div>
+      <h1>Eingesperrt im Museum</h1>
+      <p>
+        Du hast beim Museumsbesuch die Zeit vergessen. Als du dich umdrehst,
+        sind alle anderen weg – und die Türen sind verschlossen!
+      </p>
+      <p>
+        Jede Tür öffnet sich nur, wenn du eine Wissensfrage richtig beantwortest.
+        Für jede richtige Antwort leuchtet ein <strong>Buchstabe</strong> auf –
+        <strong>schreib ihn dir auf!</strong> Am Notausgang brauchst du das ganze Wort.
+      </p>
+      <p>
+        Aber Vorsicht: Bei einer falschen Antwort bekommst du einen
+        <strong>falschen Buchstaben</strong> – und merkst es erst am Notausgang.
+      </p>
+      <p class="warnung">
+        Beeil dich: In <span id="start-minuten">5</span> Minuten macht der Wachmann seine Runde!
+      </p>
+      <button id="start-knopf" class="knopf">Spiel starten</button>
+    </section>
+
+    <!-- Raum mit Fragen -->
+    <section id="raum" class="bildschirm versteckt">
+      <p id="fortschritt" class="fortschritt"></p>
+      <h2 id="raum-name"></h2>
+      <p id="raum-text" class="raum-text"></p>
+
+      <div class="fragekarte">
+        <p id="frage-nummer" class="frage-nummer"></p>
+        <p id="nicht-geprueft" class="vermerk versteckt">Beispielfrage – noch nicht geprüft</p>
+        <p id="frage" class="frage"></p>
+        <div id="antworten" class="antworten"></div>
+        <p id="rueckmeldung" class="rueckmeldung" aria-live="polite"></p>
+        <div id="buchstabe-box" class="buchstabe-box versteckt" aria-live="polite">
+          <p>Ein Schloss klickt – und darauf leuchtet ein Buchstabe auf:</p>
+          <p id="buchstabe" class="buchstabe"></p>
+          <p class="aufschreiben">✏️ Schreib ihn dir auf!</p>
+        </div>
+        <button id="weiter-knopf" class="knopf versteckt">Weiter</button>
+      </div>
+    </section>
+
+    <!-- Tür geöffnet -->
+    <section id="tuer-offen" class="bildschirm versteckt">
+      <div class="symbol" aria-hidden="true">🚪</div>
+      <h2>Die Tür geht auf!</h2>
+      <p id="tuer-text"></p>
+      <button id="naechster-raum-knopf" class="knopf">Weiter</button>
+    </section>
+
+    <!-- Notausgang: Lösungswort eingeben -->
+    <section id="notausgang" class="bildschirm versteckt">
+      <div class="symbol" aria-hidden="true">🔐</div>
+      <h2>Der Notausgang</h2>
+      <p>
+        Vor dir ist die letzte Tür nach draußen. Sie hat ein Tastenfeld für ein Wort
+        mit <strong id="wort-laenge">6</strong> Buchstaben. Gib die Buchstaben ein,
+        die du gesammelt hast – in der richtigen Reihenfolge.
+      </p>
+      <form id="wort-formular" class="wort-formular" autocomplete="off">
+        <label for="wort-eingabe" class="versteckt-fuer-auge">Lösungswort</label>
+        <input id="wort-eingabe" class="wort-eingabe" type="text" spellcheck="false">
+        <button type="submit" class="knopf">Tür öffnen</button>
+      </form>
+      <p id="wort-rueckmeldung" class="rueckmeldung" aria-live="polite"></p>
+      <!-- Knöpfe "Zurück zu Frage …" für falsche Buchstaben -->
+      <div id="korrektur-liste" class="korrektur-liste"></div>
+    </section>
+
+    <!-- Endbildschirm -->
+    <section id="ende" class="bildschirm versteckt">
+      <div class="symbol" aria-hidden="true">🎉</div>
+      <h1>Geschafft!</h1>
+      <p>
+        Die Notausgangstür springt auf und kühle Nachtluft weht dir entgegen.
+        Du bist aus dem Museum entkommen – mit Köpfchen statt Schlüssel!
+      </p>
+      <p id="end-zeit" class="end-zeit"></p>
+      <button id="neustart-knopf" class="knopf">Nochmal spielen</button>
+    </section>
+
+    <!-- Zeit abgelaufen -->
+    <section id="zeit-um" class="bildschirm versteckt">
+      <div class="symbol" aria-hidden="true">🔦</div>
+      <h1>Erwischt!</h1>
+      <p>
+        Ein Lichtkegel trifft dich – der Wachmann hat dich bei seiner Runde entdeckt.
+        Die Zeit ist abgelaufen.
+      </p>
+      <button id="nochmal-knopf" class="knopf">Nochmal versuchen</button>
+    </section>
+
+  </main>
+
+  <script src="fragen.js"></script>
+  <script src="spiel.js"></script>
+</body>
+</html>

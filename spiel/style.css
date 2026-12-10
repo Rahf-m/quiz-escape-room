@@ -1,0 +1,316 @@
+/* Farben an einer Stelle – zum Anpassen hier ändern */
+:root {
+  --hintergrund: #1b1a22;
+  --karte: #2a2833;
+  --text: #f1ede4;
+  --text-leise: #b8b2a6;
+  --gold: #d9a441;
+  --richtig: #4caf7a;
+  --falsch: #e0605a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: radial-gradient(circle at top, #2d2a38, var(--hintergrund) 70%);
+  color: var(--text);
+  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+#spielfeld {
+  width: 100%;
+  max-width: 40rem;
+}
+
+.bildschirm {
+  text-align: center;
+}
+
+.versteckt {
+  display: none !important;
+}
+
+.symbol {
+  font-size: 4rem;
+  margin-bottom: 0.5rem;
+}
+
+h1,
+h2 {
+  color: var(--gold);
+  font-family: Georgia, "Times New Roman", serif;
+  margin: 0.5rem 0 1rem;
+}
+
+h1 {
+  font-size: 2.2rem;
+}
+
+.fortschritt {
+  color: var(--text-leise);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.raum-text {
+  color: var(--text-leise);
+}
+
+.fragekarte {
+  background: var(--karte);
+  border: 1px solid #3d3a47;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.frage-nummer {
+  color: var(--text-leise);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.vermerk {
+  display: inline-block;
+  margin: 0.5rem 0 0;
+  padding: 0.15rem 0.6rem;
+  border: 1px dashed var(--gold);
+  border-radius: 999px;
+  color: var(--gold);
+  font-size: 0.8rem;
+}
+
+.frage {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin: 1rem 0 1.25rem;
+}
+
+.antworten {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+@media (max-width: 30rem) {
+  .antworten {
+    grid-template-columns: 1fr;
+  }
+}
+
+.antwort {
+  padding: 0.9rem;
+  border: 2px solid #4a4656;
+  border-radius: 10px;
+  background: #34313f;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.antwort:hover:not(:disabled) {
+  border-color: var(--gold);
+}
+
+.antwort:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+/* Die gewählte Antwort – absichtlich weder grün noch rot,
+   damit man nicht sieht, ob sie richtig war */
+.antwort.gewaehlt {
+  border-color: var(--gold);
+  background: #45402f;
+  opacity: 1;
+}
+
+.rueckmeldung {
+  min-height: 1.5em;
+  margin: 1rem 0 0;
+}
+
+.rueckmeldung.gut {
+  color: var(--richtig);
+}
+
+.rueckmeldung.fehler {
+  color: var(--falsch);
+}
+
+.rueckmeldung.hinweis {
+  color: var(--gold);
+}
+
+.knopf {
+  margin-top: 1.25rem;
+  padding: 0.8rem 2rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #1b1a22;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.knopf:hover {
+  filter: brightness(1.1);
+}
+
+/* ---------- Timer ---------- */
+
+.timer {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.4rem 0.9rem;
+  border: 2px solid var(--gold);
+  border-radius: 999px;
+  background: var(--karte);
+  color: var(--gold);
+  font-size: 1.3rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* In der letzten Minute wird der Timer rot und pulsiert */
+.timer.knapp {
+  border-color: var(--falsch);
+  color: var(--falsch);
+  animation: pulsieren 1s infinite;
+}
+
+@keyframes pulsieren {
+  50% { transform: scale(1.08); }
+}
+
+.warnung {
+  color: var(--gold);
+}
+
+/* ---------- Buchstabe nach richtiger Antwort ---------- */
+
+.buchstabe-box {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 2px dashed var(--gold);
+  border-radius: 10px;
+}
+
+.buchstabe-box p {
+  margin: 0;
+}
+
+.buchstabe {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1.2;
+  animation: aufleuchten 0.8s ease-out;
+}
+
+@keyframes aufleuchten {
+  from { opacity: 0; transform: scale(0.4); text-shadow: 0 0 30px var(--gold); }
+}
+
+.aufschreiben {
+  color: var(--text-leise);
+  font-size: 0.95rem;
+}
+
+/* ---------- Notausgang ---------- */
+
+.wort-formular {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.wort-eingabe {
+  width: 100%;
+  max-width: 18rem;
+  margin-top: 1rem;
+  padding: 0.7rem;
+  border: 2px solid #4a4656;
+  border-radius: 10px;
+  background: #34313f;
+  color: var(--gold);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  letter-spacing: 0.4em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.wort-eingabe:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.wackeln {
+  animation: wackeln 0.4s;
+}
+
+@keyframes wackeln {
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+.korrektur-liste {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.korrektur-knopf {
+  padding: 0.6rem 1.2rem;
+  border: 2px solid var(--falsch);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.korrektur-knopf:hover {
+  background: #4a2f30;
+}
+
+.fortschritt.korrektur {
+  color: var(--falsch);
+  font-weight: 700;
+}
+
+.end-zeit {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* Nur für Screenreader sichtbar */
+.versteckt-fuer-auge {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.knopf:focus-visible,
+.antwort:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
